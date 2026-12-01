@@ -1,0 +1,25 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets & Local Env
+.env
+
+# Large Model Caches & Local Runtime Data (GitHub 100MB limit)
+data/models/
+data/.ultralytics/
+data/sample_frames/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.pdf
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
