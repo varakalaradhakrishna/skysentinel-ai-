@@ -1,5 +1,5 @@
 """
-SQLite Frame Indexing & Persistence Manager for SkySentinel AI.
+SQLite Frame Indexing & Persistence Manager for VigilAir AI.
 
 Manages all 8 core database tables, thread-safe connections with WAL mode,
 duplicate frame prevention via SHA-256 frame hashes, and parameterized queries
@@ -26,7 +26,7 @@ def _utc_now_iso() -> str:
 
 
 class DBManager:
-    """Thread-safe SQLite database manager for SkySentinel AI."""
+    """Thread-safe SQLite database manager for VigilAir AI."""
 
     def __init__(self, db_path: str | Path = DB_PATH) -> None:
         ensure_directories()

@@ -1,4 +1,4 @@
--- SkySentinel AI SQLite Schema
+-- VigilAir AI SQLite Schema
 -- Frame-by-frame indexing, telemetry association, event intelligence,
 -- security alerts, contextual investigations, and agent conversational memory.
 

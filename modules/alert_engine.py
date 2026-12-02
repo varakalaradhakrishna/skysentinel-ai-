@@ -1,5 +1,5 @@
 """
-Security Alert Engine for SkySentinel AI.
+Security Alert Engine for VigilAir AI.
 
 Evaluates configurable security and telemetry rules over indexed events and
 drone telemetry records. Normal daytime activity does NOT trigger alerts;

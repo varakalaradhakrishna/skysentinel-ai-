@@ -1,5 +1,5 @@
 """
-Page 6: Interactive SQLite Frame Explorer for SkySentinel AI.
+Page 6: Interactive SQLite Frame Explorer for VigilAir AI.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-Telemetry Processor for SkySentinel AI.
+Telemetry Processor for VigilAir AI.
 
 Validates simulated drone telemetry records, flags abnormal flight/sensor states,
 and aligns video frames with the nearest telemetry observation by timestamp.

@@ -1,4 +1,4 @@
-# SkySentinel AI — System Architecture & Flowcharts
+# VigilAir AI — System Architecture & Flowcharts
 
 ## 1. End-to-End Processing Pipeline
 
@@ -7,7 +7,7 @@ flowchart LR
     V["Video Upload / Sample MP4"] --> VP["VideoProcessor (OpenCV)<br/>Sample + SHA-256 Dedupe"]
     T["DroneSimulator (SIMULATED)<br/>4 Property Zones"] --> TP["TelemetryProcessor<br/>Validate + Anomaly Check"]
 
-    VP --> VA["VisionAnalyzer<br/>YOLOv8n + BLIP VLM"]
+    VP --> VA["VisionAnalyzer<br/>YOLO11s Tiled + CLAHE + BLIP"]
     VA --> DB[("SQLite Frame Index<br/>8 Tables + WAL")]
     TP --> DB
 

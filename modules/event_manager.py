@@ -1,5 +1,5 @@
 """
-Event Intelligence Manager for SkySentinel AI.
+Event Intelligence Manager for VigilAir AI.
 
 Converts AI vision frame results and aligned drone telemetry into structured
 security/observation events, logs them into SQLite, and tracks repeated

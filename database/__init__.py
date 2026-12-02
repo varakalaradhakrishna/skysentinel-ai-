@@ -1,1 +1,1 @@
-"""SkySentinel AI SQLite indexing & persistence package."""
+"""VigilAir AI SQLite indexing & persistence package."""

@@ -1,5 +1,5 @@
 """
-Video Processing Engine for SkySentinel AI.
+Video Processing Engine for VigilAir AI.
 
 Uses OpenCV to read video files, sample frames at a configurable interval,
 compute deterministic frame hashes for duplicate prevention, assign unique

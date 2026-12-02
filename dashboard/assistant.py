@@ -1,5 +1,5 @@
 """
-Page 8: AI Security Assistant ("Ask Your Drone History") for SkySentinel AI.
+Page 8: AI Security Assistant ("Ask Your Drone History") for VigilAir AI.
 """
 
 from __future__ import annotations

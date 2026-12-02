@@ -1,7 +1,7 @@
 """
-AI Vision Analyzer for SkySentinel AI.
+AI Vision Analyzer for VigilAir AI.
 
-Combines Ultralytics YOLO object detection with BLIP image captioning
+Combines Ultralytics YOLO11s/YOLOv8n object detection with BLIP image captioning
 (Salesforce/blip-image-captioning-base) to produce structured detections and
 natural-language frame descriptions.
 

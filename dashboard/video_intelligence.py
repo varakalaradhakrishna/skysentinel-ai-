@@ -11,7 +11,12 @@ from typing import Optional
 
 import streamlit as st
 
-from config import MONITORING_ZONES, SAMPLE_VIDEOS_DIR, ensure_directories
+from config import (
+    MONITORING_ZONES,
+    SAMPLE_VIDEOS_DIR,
+    YOLO_FAST_MODEL_PATH,
+    ensure_directories,
+)
 from dashboard.ui_helpers import (
     get_vision_analyzer,
     render_page_header,
@@ -19,16 +24,18 @@ from dashboard.ui_helpers import (
     safe_image_path,
 )
 from database.db_manager import DBManager
+from modules.object_detector import ObjectDetector
 from modules.pipeline import process_video_session
 from modules.video_processor import VideoProcessor
+from modules.vision_analyzer import VisionAnalyzer
 
 
 def render(db: DBManager, session_id: Optional[str]) -> None:
     render_page_header(
         title="Video Intelligence",
-        subtitle="Ingest patrol video, extract deduplicated frames with OpenCV, and run YOLOv8n + BLIP VLM analysis.",
+        subtitle="Ingest patrol video, extract deduplicated frames with OpenCV, and run YOLO11s tiled + BLIP VLM analysis.",
         eyebrow="COMPUTER VISION // INGESTION PIPELINE",
-        badges=[("OPENCV", "sim"), ("YOLOV8N + BLIP", "ok")],
+        badges=[("OPENCV", "sim"), ("YOLO11S + TILED + BLIP", "ok")],
     )
     ensure_directories()
 
@@ -99,6 +106,22 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
             max_frames = st.number_input("Max Frames to Process", min_value=1, max_value=120, value=10, step=1)
             default_zone = st.selectbox("Primary Patrol Zone", list(MONITORING_ZONES.keys()))
 
+        accuracy_mode = st.selectbox(
+            "Detection Accuracy Profile",
+            [
+                "High Accuracy (YOLO11s + 2x2 Tiled + Night CLAHE)",
+                "Fast CPU (YOLOv8n Single-Pass)",
+            ],
+            index=0,
+        )
+        conf_threshold = st.slider(
+            "Detection Confidence Threshold",
+            min_value=0.20,
+            max_value=0.75,
+            value=0.35,
+            step=0.05,
+        )
+
         opt1, opt2 = st.columns(2)
         with opt1:
             run_vlm = st.checkbox("Enable BLIP VLM Captioning", value=True)
@@ -115,7 +138,19 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
     if run_btn and target_video is not None:
         progress = st.progress(0.0, text="Initializing OpenCV & AI pipeline...")
         try:
-            va = get_vision_analyzer()
+            if accuracy_mode.startswith("High Accuracy"):
+                va = get_vision_analyzer()
+                va.detector.confidence_threshold = float(conf_threshold)
+                va.detector.tiled_inference = True
+                va.detector.low_light_boost = True
+            else:
+                fast_det = ObjectDetector(
+                    model_path=YOLO_FAST_MODEL_PATH,
+                    confidence_threshold=float(conf_threshold),
+                    tiled_inference=False,
+                    low_light_boost=False,
+                )
+                va = VisionAnalyzer(detector=fast_det)
             start_ts = datetime.now().replace(
                 hour=int(patrol_hour), minute=0, second=0, microsecond=0
             ).isoformat(timespec="seconds")

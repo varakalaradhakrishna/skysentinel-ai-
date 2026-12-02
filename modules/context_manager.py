@@ -1,5 +1,5 @@
 """
-Context Manager for SkySentinel AI.
+Context Manager for VigilAir AI.
 
 Assembles complete multi-modal investigation packets for security alerts
 (alert details, triggering frame, nearby frames, historical events at the

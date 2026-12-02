@@ -1,4 +1,4 @@
-# SkySentinel AI — Test & Scalability Report
+# VigilAir AI — Test & Scalability Report
 
 ## 1. Automated Pytest Suite Summary
 - **Command:** `.venv\Scripts\python.exe -m pytest -c pytest.ini tests -v`

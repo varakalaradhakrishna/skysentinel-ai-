@@ -1,5 +1,5 @@
 """
-Page 7: Contextual Security Investigation Center for SkySentinel AI.
+Page 7: Contextual Security Investigation Center for VigilAir AI.
 """
 
 from __future__ import annotations

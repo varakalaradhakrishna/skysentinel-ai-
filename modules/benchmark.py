@@ -1,5 +1,5 @@
 """
-Scalability Benchmark Module for SkySentinel AI.
+Scalability Benchmark Module for VigilAir AI.
 
 Measures real, un-fabricated frame indexing performance across 100, 500, 1,000,
 and 5,000 frames in an isolated temporary SQLite database:

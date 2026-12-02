@@ -1,10 +1,13 @@
-# SkySentinel AI — Technical Design Decisions & Assumptions
+# VigilAir AI — Technical Design Decisions & Assumptions
 
 ## 1. AI Model Selection & Justification
 
-### Object Detection: Ultralytics YOLOv8n (`yolov8n.pt`)
-- **Why chosen:** At ~6.2 MB, YOLOv8n is the smallest nano variant in the YOLOv8 family and runs comfortably on a standard laptop CPU (~50–120 ms/frame) without requiring a dedicated GPU. It natively supports COCO categories mapped directly to property security (`person`, `car`, `truck`, `motorcycle`, `animal`).
-- **Crop Color Hint:** Dominant object color (e.g., `blue truck`) is computed directly from HSV pixel statistics inside the central 50% of the detected bounding box—never fabricated.
+### Object Detection: Ultralytics YOLO11s (`yolo11s.pt`) + Tiled Multi-Scale Fusion + CLAHE
+- **Why chosen:** Upgrading from nano (`yolov8n.pt`) to **YOLO11s** (~18.4 MB) provides substantially higher COCO detection accuracy while staying lightweight enough for laptop CPUs and Streamlit Cloud.
+- **Aerial / Drone Accuracy Enhancements:**
+  - **Low-Light CLAHE Boost:** Automatically enhances LAB luminance contrast on dark/midnight frames (`mean L < 85`) before inference.
+  - **2×2 Overlapping Tiled Fusion:** Combines a `960px` full-frame pass with four `15%`-overlapping `640px` tiles merged via per-class NMS + nested-box suppression so distant people and vehicles at `20–30m` drone altitude are detected accurately without duplicate boxes.
+  - **Chroma-Filtered HSV Color Hint:** Computes median Hue over saturated non-shadow pixels in the central 60% of each bounding box (preventing dark asphalt/shadows from turning a blue truck into `"gray"`).
 
 ### Vision-Language Model: BLIP (`Salesforce/blip-image-captioning-base`) vs. CLIP
 - **Why BLIP over CLIP:**
@@ -15,7 +18,7 @@
 ### Agent Orchestration: LangChain + SQLite Tool Grounding
 - **Why chosen:** Rather than letting an LLM invent answers from raw conversation text, `SecurityAnalystAgent` uses LangChain `@tool` abstractions backed by parameterized `DBManager` methods and read-only `SELECT` execution.
 - **Confirmed vs. Possible Separation:** Every investigation explicitly separates **Confirmed Observations** (exact timestamps, frame IDs, confidence scores, telemetry values) from **Possible Interpretations** (analytical hypotheses).
-- **Repeated Appearances vs. Re-Identification:** When a `"blue pickup truck"` is logged at `10:00` and `12:00`, SkySentinel AI records `appearance_count = 2` based on matching category/color attributes and explicitly notes that this is not confirmed physical vehicle identity without license-plate or dedicated Re-ID tracking.
+- **Repeated Appearances vs. Re-Identification:** When a `"blue pickup truck"` is logged at `10:00` and `12:00`, VigilAir AI records `appearance_count = 2` based on matching category/color attributes and explicitly notes that this is not confirmed physical vehicle identity without license-plate or dedicated Re-ID tracking.
 
 ## 2. How Video Frames, Telemetry, and Indexing Work
 1. **Frame Extraction:** OpenCV reads video streams at a configurable sampling interval (`sample_interval_sec`), computes a SHA-256 hash over a resized `160x90` pixel buffer, and skips duplicate frames before writing JPEG images and assigning `FRM-...` IDs.

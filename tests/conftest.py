@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for SkySentinel AI."""
+"""Shared pytest fixtures for VigilAir AI."""
 
 from __future__ import annotations
 
@@ -18,5 +18,5 @@ from database.db_manager import DBManager
 @pytest.fixture
 def temp_db(tmp_path: Path) -> DBManager:
     """Create a fresh isolated SQLite database for each test."""
-    db_file = tmp_path / "test_skysentinel.db"
+    db_file = tmp_path / "test_vigilair.db"
     return DBManager(db_path=db_file)

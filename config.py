@@ -1,5 +1,5 @@
 """
-Central configuration for SkySentinel AI.
+Central configuration for VigilAir AI.
 Contains file paths, property zone definitions, vision model settings,
 and configurable security alert rules.
 """
@@ -24,6 +24,7 @@ DOCS_DIR: Path = BASE_DIR / "docs"
 # Keep model caches inside workspace so offline/sandboxed runs can read them
 os.environ.setdefault("YOLO_CONFIG_DIR", str(DATA_DIR / ".ultralytics"))
 os.environ.setdefault("HF_HOME", str(MODELS_DIR / "hf_cache"))
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 # Load .env if present (never exposes keys in logs)
 load_dotenv(BASE_DIR / ".env")
@@ -37,7 +38,7 @@ def _resolve_path(env_key: str, default_rel: str) -> Path:
     return p if p.is_absolute() else BASE_DIR / p
 
 
-DB_PATH: Path = _resolve_path("DB_PATH", "data/skysentinel.db")
+DB_PATH: Path = _resolve_path("DB_PATH", "data/vigilair.db")
 
 # Simulated Property Setup (Clearly labeled as simulated coordinates)
 PROPERTY_NAME: str = "Horizon Logistics & Residential Compound (SIMULATED)"
@@ -88,12 +89,12 @@ SUPPORTED_OBJECT_CATEGORIES: Tuple[str, ...] = (
     "animal",
 )
 
-# COCO class IDs -> SkySentinel supported security categories
-COCO_TO_SKYSENTINEL: Dict[int, str] = {
+# COCO class IDs -> VigilAir supported security categories
+COCO_TO_VIGILAIR: Dict[int, str] = {
     0: "person",
     2: "car",
     3: "motorcycle",
-    5: "truck",  # bus mapped to large vehicle/truck monitoring if needed; truck is 7
+    5: "truck",  # heavy commercial vehicle (raw_label preserves 'bus')
     7: "truck",
     14: "animal",  # bird
     15: "animal",  # cat
@@ -101,6 +102,7 @@ COCO_TO_SKYSENTINEL: Dict[int, str] = {
     17: "animal",  # horse
     18: "animal",  # sheep
     19: "animal",  # cow
+    21: "animal",  # bear
 }
 
 
@@ -125,7 +127,8 @@ DEFAULT_ALERT_RULES = AlertRuleConfig()
 
 # AI Model & Processing Settings
 _raw_yolo = os.getenv("YOLO_MODEL_PATH", "").strip()
-YOLO_MODEL_PATH: str = _raw_yolo if _raw_yolo else str(MODELS_DIR / "yolov8n.pt")
+YOLO_MODEL_PATH: str = _raw_yolo if _raw_yolo else str(MODELS_DIR / "yolo11s.pt")
+YOLO_FAST_MODEL_PATH: str = str(MODELS_DIR / "yolov8n.pt")
 BLIP_MODEL_NAME: str = os.getenv("BLIP_MODEL_NAME", "Salesforce/blip-image-captioning-base")
 VISION_ALLOW_OFFLINE_FALLBACK: bool = (
     os.getenv("VISION_ALLOW_OFFLINE_FALLBACK", "true").lower() == "true"

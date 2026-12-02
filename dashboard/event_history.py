@@ -1,5 +1,5 @@
 """
-Page 5: Event History & Repeated Appearance Tracking for SkySentinel AI.
+Page 5: Event History & Repeated Appearance Tracking for VigilAir AI.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-End-to-End Video & Shift Processing Pipeline for SkySentinel AI.
+End-to-End Video & Shift Processing Pipeline for VigilAir AI.
 
 Coordinates VideoProcessor, DroneSimulator, TelemetryProcessor, VisionAnalyzer,
 DBManager, EventManager, SecurityAlertEngine, and SecurityAnalystAgent.
@@ -41,7 +41,7 @@ def process_video_session(
     progress_callback: Optional[Callable[[int, int, str], None]] = None,
 ) -> Dict[str, Any]:
     """
-    Process a video file through the complete SkySentinel AI pipeline:
+    Process a video file through the complete VigilAir AI pipeline:
     1. Create monitoring session in SQLite
     2. Extract & deduplicate frames via OpenCV
     3. Generate & align simulated drone telemetry
@@ -180,7 +180,7 @@ def _render_shift_preview_frame(
     bg = (18, 22, 32) if night else (46, 54, 64)
     img = np.full((360, 640, 3), bg, dtype=np.uint8)
     cv2.rectangle(img, (0, 220), (640, 360), (35, 38, 44) if night else (64, 68, 76), -1)
-    cv2.putText(img, f"SKYSENTINEL [SIMULATED SHIFT] - {zone.upper()}", (20, 36),
+    cv2.putText(img, f"VIGILAIR [SIMULATED SHIFT] - {zone.upper()}", (20, 36),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.62, (0, 220, 180), 2)
     cv2.putText(img, f"TIMESTAMP: {timestamp}", (20, 68),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.55, (210, 210, 210), 1)

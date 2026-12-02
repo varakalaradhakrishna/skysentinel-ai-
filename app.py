@@ -1,5 +1,5 @@
 """
-SkySentinel AI — Context-Aware Drone Security Analyst Agent
+VigilAir AI — Context-Aware Drone Security Analyst Agent
 Main Streamlit Dashboard Application (9 Pages).
 """
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import streamlit as st
 
 st.set_page_config(
-    page_title="SkySentinel AI | Drone Security Analyst",
+    page_title="VigilAir AI | Drone Security Analyst",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -66,7 +66,7 @@ def main() -> None:
                 </div>
                 <div>
                     <div style="font-size:1.08rem;font-weight:800;color:#f8fafc;letter-spacing:-0.02em;line-height:1.1;">
-                        SkySentinel AI
+                        VigilAir AI
                     </div>
                     <div style="font-size:0.70rem;color:#22d3ee;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
                         Drone Security Analyst
@@ -134,7 +134,7 @@ def main() -> None:
                     System Telemetry
                 </div>
                 <div><span class="dot dot-cyan"></span>Unit: <code style="color:#67e8f9;">{DRONE_ID}</code> (SIM)</div>
-                <div><span class="dot {yolo_dot}"></span>YOLOv8n: {'Cached Ready' if yolo_cached else 'Lazy Download'}</div>
+                <div><span class="dot {yolo_dot}"></span>YOLO11s: {'Cached Ready' if yolo_cached else 'Lazy Download'}</div>
                 <div><span class="dot {blip_dot}"></span>BLIP VLM: {'Cached Ready' if blip_cached else 'Lazy Download'}</div>
                 <div><span class="dot dot-green"></span>SQLite Index: WAL Active</div>
             </div>

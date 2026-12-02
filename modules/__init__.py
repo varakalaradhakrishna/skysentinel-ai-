@@ -1,1 +1,1 @@
-"""SkySentinel AI core modules package."""
+"""VigilAir AI core modules package."""

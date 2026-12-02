@@ -1,1 +1,1 @@
-"""SkySentinel AI Streamlit dashboard pages package."""
+"""VigilAir AI Streamlit dashboard pages package."""

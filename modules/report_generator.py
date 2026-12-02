@@ -1,5 +1,5 @@
 """
-Daily Report & FlytBase Evaluation PDF Generator for SkySentinel AI.
+Daily Report & FlytBase Evaluation PDF Generator for VigilAir AI.
 
 Generates grounded daily security reports in Markdown and PDF formats directly
 from SQLite session records, including summaries, event counts, alerts,
@@ -112,7 +112,7 @@ class DailyReportGenerator:
         )
 
         lines: List[str] = [
-            "# SkySentinel AI - Daily Drone Security Report",
+            "# VigilAir AI - Daily Drone Security Report",
             f"- **Generated At:** {data['generated_at']}",
             f"- **Property:** {data['property_name']}",
             f"- **Session:** {sess_label}",
@@ -199,7 +199,7 @@ class DailyReportGenerator:
         investigations, and scalability measurements.
         """
         data = self.build_report_data(session_id=session_id)
-        target = Path(output_path) if output_path else (DATA_DIR / "SkySentinel_AI_Report.pdf")
+        target = Path(output_path) if output_path else (DATA_DIR / "VigilAir_AI_Report.pdf")
         target.parent.mkdir(parents=True, exist_ok=True)
 
         pdf = FPDF()
@@ -218,7 +218,7 @@ class DailyReportGenerator:
 
         # Title Banner
         pdf.set_font("Helvetica", "B", 16)
-        pdf.cell(pdf.epw, 10, _pdf_safe("SkySentinel AI - Drone Security Analyst Report"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(pdf.epw, 10, _pdf_safe("VigilAir AI - Drone Security Analyst Report"), new_x="LMARGIN", new_y="NEXT")
         pdf.set_font("Helvetica", "", 10)
         write_block(f"Generated: {data['generated_at']} | Property: {data['property_name']}", h=6)
         pdf.ln(3)
@@ -242,8 +242,9 @@ class DailyReportGenerator:
 
         section_title("3. Model & Architecture Justification (BLIP vs. CLIP & Agent Design)")
         rationale = (
-            "- Object Detection (YOLOv8n): Fast CPU inference (~50-120ms/frame) for real-time localization "
-            "of persons, cars, trucks, motorcycles, and animals.\n"
+            "- Object Detection (YOLO11s + Tiled Inference + CLAHE): High-resolution (960px) full-frame pass "
+            "fused with 2x2 overlapping tiles and low-light contrast enhancement for accurate small-object "
+            "detection of persons, cars, trucks, motorcycles, and animals.\n"
             "- Vision-Language Model (BLIP base vs. CLIP): CLIP only scores predefined candidate text prompts, "
             "requiring fixed labels upfront. BLIP generates open-ended natural-language captions (e.g., vehicle "
             "color/context) that feed directly into SQLite text search and investigation context.\n"

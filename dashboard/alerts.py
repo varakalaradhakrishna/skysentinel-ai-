@@ -1,5 +1,5 @@
 """
-Page 4: Security Alerts & Configurable Rules for SkySentinel AI.
+Page 4: Security Alerts & Configurable Rules for VigilAir AI.
 """
 
 from __future__ import annotations

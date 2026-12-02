@@ -1,6 +1,6 @@
 """
 Shared UI design system, cached resource loaders, and reusable visual components
-for SkySentinel AI.
+for VigilAir AI.
 """
 
 from __future__ import annotations
@@ -430,7 +430,7 @@ def severity_badge_html(severity: str) -> str:
 def render_page_header(
     title: str,
     subtitle: str,
-    eyebrow: str = "SKYSENTINEL AI // OPERATIONS",
+    eyebrow: str = "VIGILAIR AI // OPERATIONS",
     badges: Optional[List[Tuple[str, str]]] = None,
 ) -> None:
     """

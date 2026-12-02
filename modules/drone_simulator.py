@@ -1,5 +1,5 @@
 """
-Drone Simulation Engine for SkySentinel AI.
+Drone Simulation Engine for VigilAir AI.
 
 Generates realistic, clearly labeled [SIMULATED] telemetry streams for a
 docked autonomous security drone patrolling a fixed property across four

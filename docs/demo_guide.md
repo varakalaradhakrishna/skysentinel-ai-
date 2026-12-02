@@ -1,4 +1,4 @@
-# SkySentinel AI — Demo Video & Interview Walkthrough Guide
+# VigilAir AI — Demo Video & Interview Walkthrough Guide
 
 Follow this 4-minute screen-recording flow (with voiceover) to cover every FlytBase evaluation requirement:
 
@@ -7,7 +7,7 @@ Follow this 4-minute screen-recording flow (with voiceover) to cover every FlytB
    - Mention that telemetry is clearly labeled `[SIMULATED]` with no physical drone connection claimed.
 2. **Drone Monitoring & Video Intelligence (60s):**
    - Show `Drone Monitoring` (simulated GPS path, altitude/battery telemetry, injected anomaly).
-   - Open `Video Intelligence`, upload a real traffic/pedestrian clip (or run the sample patrol video), show OpenCV frame extraction, YOLOv8n bounding boxes, BLIP VLM captions, and the generated 1-sentence summary.
+   - Open `Video Intelligence`, upload a real traffic/pedestrian clip (or run the sample patrol video), show OpenCV frame extraction, YOLO11s tiled + CLAHE bounding boxes, BLIP VLM captions, and the generated 1-sentence summary.
 3. **Frame Explorer & Event History (45s):**
    - Open `Frame Explorer`, filter by `truck` or search `"blue"`, toggle bounding boxes, and show original vs. annotated frames.
    - Open `Event History` and highlight the **Repeated Appearance Observations** section (explain why it counts visual observations without claiming physical re-ID).

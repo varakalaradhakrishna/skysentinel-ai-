@@ -1,5 +1,5 @@
 """
-Page 2: Drone Monitoring (Simulated Telemetry & Zone Patrol Map) for SkySentinel AI.
+Page 2: Drone Monitoring (Simulated Telemetry & Zone Patrol Map) for VigilAir AI.
 """
 
 from __future__ import annotations

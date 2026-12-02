@@ -330,7 +330,7 @@ class SecurityAnalystAgent:
         """Use configured LLM to polish the investigation report strictly from facts."""
         try:
             prompt = (
-                "You are SkySentinel AI, a drone security analyst. Rewrite the following verified "
+                "You are VigilAir AI, a drone security analyst. Rewrite the following verified "
                 "evidence into crisp JSON with keys: confirmed_observations, possible_interpretations, "
                 "recommended_action. NEVER invent new timestamps, frame IDs, or object identity claims.\n\n"
                 f"CONFIRMED:\n{confirmed}\n\nINTERPRETATIONS:\n{interpretations}\n\n"

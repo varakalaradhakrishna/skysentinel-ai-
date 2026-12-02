@@ -1,5 +1,5 @@
 """
-Page 9: Daily Reports & Scalability Benchmark for SkySentinel AI.
+Page 9: Daily Reports & Scalability Benchmark for VigilAir AI.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
             st.download_button(
                 "⬇️ Download Markdown Report (.md)",
                 data=md_text,
-                file_name="skysentinel_daily_report.md",
+                file_name="vigilair_daily_report.md",
                 mime="text/markdown",
                 use_container_width=True,
             )
@@ -62,7 +62,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
             st.download_button(
                 "⬇️ Download FlytBase Evaluation PDF Report (.pdf)",
                 data=pdf_file,
-                file_name="SkySentinel_AI_Report.pdf",
+                file_name="VigilAir_AI_Report.pdf",
                 mime="application/pdf",
                 use_container_width=True,
             )

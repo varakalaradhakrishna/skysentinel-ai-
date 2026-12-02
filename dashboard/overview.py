@@ -1,5 +1,5 @@
 """
-Page 1: Command Center (Overview) for SkySentinel AI.
+Page 1: Command Center (Overview) for VigilAir AI.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
     render_page_header(
         title="Command Center",
         subtitle=f"Property Perimeter Intelligence — {PROPERTY_NAME}",
-        eyebrow="SKYSENTINEL AI // EXECUTIVE OPERATIONS",
+        eyebrow="VIGILAIR AI // EXECUTIVE OPERATIONS",
         badges=badges,
     )
 
@@ -101,7 +101,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
                 st.rerun()
     with qa2:
         if st.button("🎥 Run Real AI Pipeline on Sample Patrol Video", type="primary", use_container_width=True):
-            with st.spinner("Creating synthetic patrol video and running OpenCV + YOLOv8n + BLIP..."):
+            with st.spinner("Creating synthetic patrol video and running OpenCV + YOLO11s + BLIP..."):
                 vid = VideoProcessor.create_synthetic_patrol_video()
                 va = get_vision_analyzer()
                 res = process_video_session(
