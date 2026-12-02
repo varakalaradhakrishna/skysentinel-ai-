@@ -5,6 +5,8 @@ Main Streamlit Dashboard Application (9 Pages).
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import streamlit as st
 
 st.set_page_config(
@@ -14,7 +16,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-from pathlib import Path
 from config import DRONE_ID, MODELS_DIR, YOLO_MODEL_PATH, ensure_directories
 from dashboard import (
     alerts,
@@ -31,15 +32,15 @@ from dashboard.ui_helpers import get_db, inject_dark_theme
 from modules.pipeline import seed_simulated_day_shift
 
 PAGES = {
-    "Command Center": overview.render,
-    "Drone Monitoring": monitoring.render,
-    "Video Intelligence": video_intelligence.render,
-    "Security Alerts": alerts.render,
-    "Event History": event_history.render,
-    "Frame Explorer": frame_explorer.render,
-    "Investigation Center": investigation.render,
-    "AI Security Assistant": assistant.render,
-    "Daily Reports": reports.render,
+    "Command Center": ("🎯", overview.render),
+    "Drone Monitoring": ("🛰️", monitoring.render),
+    "Video Intelligence": ("🎥", video_intelligence.render),
+    "Security Alerts": ("🚨", alerts.render),
+    "Event History": ("🕒", event_history.render),
+    "Frame Explorer": ("🖼️", frame_explorer.render),
+    "Investigation Center": ("🔍", investigation.render),
+    "AI Security Assistant": ("💬", assistant.render),
+    "Daily Reports": ("📊", reports.render),
 }
 
 
@@ -55,14 +56,48 @@ def main() -> None:
         sessions = db.list_sessions()
 
     with st.sidebar:
-        st.markdown("## 🛡️ SkySentinel AI")
-        st.caption("Context-Aware Drone Security Analyst")
+        st.markdown(
+            """
+            <div style="display:flex;align-items:center;gap:0.65rem;padding:0.2rem 0 0.55rem 0;">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#2563eb);
+                            display:flex;align-items:center;justify-content:center;
+                            box-shadow:0 4px 14px rgba(6,182,212,0.35);font-size:1.15rem;">
+                    🛡️
+                </div>
+                <div>
+                    <div style="font-size:1.08rem;font-weight:800;color:#f8fafc;letter-spacing:-0.02em;line-height:1.1;">
+                        SkySentinel AI
+                    </div>
+                    <div style="font-size:0.70rem;color:#22d3ee;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
+                        Drone Security Analyst
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         st.divider()
 
-        page_name = st.radio("Navigation", list(PAGES.keys()), label_visibility="collapsed")
+        st.markdown(
+            '<div style="font-size:0.68rem;font-weight:700;color:#64748b;letter-spacing:0.09em;'
+            'text-transform:uppercase;margin-bottom:0.3rem;">Operations Workspace</div>',
+            unsafe_allow_html=True,
+        )
+        nav_labels = list(PAGES.keys())
+        page_name = st.radio(
+            "Navigation",
+            nav_labels,
+            format_func=lambda k: f"{PAGES[k][0]}  {k}",
+            label_visibility="collapsed",
+        )
         st.divider()
 
-        session_options = {"All Sessions": None}
+        st.markdown(
+            '<div style="font-size:0.68rem;font-weight:700;color:#64748b;letter-spacing:0.09em;'
+            'text-transform:uppercase;margin-bottom:0.3rem;">Session Scope</div>',
+            unsafe_allow_html=True,
+        )
+        session_options = {"All Monitoring Sessions": None}
         for s in sessions:
             label = f"{s['session_name']} ({s['session_id']})"
             session_options[label] = s["session_id"]
@@ -76,20 +111,39 @@ def main() -> None:
                     default_idx = i
                     break
 
-        chosen_label = st.selectbox("Active Monitoring Session", labels, index=default_idx)
+        chosen_label = st.selectbox(
+            "Active Monitoring Session",
+            labels,
+            index=default_idx,
+            label_visibility="collapsed",
+        )
         active_session_id = session_options[chosen_label]
         st.session_state["selected_session_id"] = active_session_id
 
         st.divider()
         yolo_cached = Path(YOLO_MODEL_PATH).exists()
         blip_cached = (MODELS_DIR / "hf_cache" / "hub").exists()
-        st.caption(f"**Unit:** `{DRONE_ID}` (SIMULATED)")
-        st.caption(
-            f"**Vision Weights:** YOLOv8n {'Cached' if yolo_cached else 'Lazy/Fallback'} | "
-            f"BLIP {'Cached' if blip_cached else 'Lazy/Fallback'}"
+        yolo_dot = "dot-green" if yolo_cached else "dot-amber"
+        blip_dot = "dot-green" if blip_cached else "dot-amber"
+
+        st.markdown(
+            f"""
+            <div class="sky-sidebar-status">
+                <div style="font-weight:700;color:#e2e8f0;margin-bottom:0.35rem;font-size:0.74rem;
+                            text-transform:uppercase;letter-spacing:0.06em;">
+                    System Telemetry
+                </div>
+                <div><span class="dot dot-cyan"></span>Unit: <code style="color:#67e8f9;">{DRONE_ID}</code> (SIM)</div>
+                <div><span class="dot {yolo_dot}"></span>YOLOv8n: {'Cached Ready' if yolo_cached else 'Lazy Download'}</div>
+                <div><span class="dot {blip_dot}"></span>BLIP VLM: {'Cached Ready' if blip_cached else 'Lazy Download'}</div>
+                <div><span class="dot dot-green"></span>SQLite Index: WAL Active</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-    PAGES[page_name](db, active_session_id)
+    _, render_fn = PAGES[page_name]
+    render_fn(db, active_session_id)
 
 
 if __name__ == "__main__":

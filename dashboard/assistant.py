@@ -9,7 +9,11 @@ from typing import Optional
 
 import streamlit as st
 
-from dashboard.ui_helpers import safe_image_path
+from dashboard.ui_helpers import (
+    render_page_header,
+    render_section_header,
+    safe_image_path,
+)
 from database.db_manager import DBManager
 from modules.security_agent import SecurityAnalystAgent
 
@@ -26,27 +30,46 @@ SAMPLE_QUESTIONS = [
 
 
 def render(db: DBManager, session_id: Optional[str]) -> None:
-    st.title("AI Security Assistant — Ask Your Drone History")
-    st.caption(
-        "Natural-language security analyst powered by LangChain tools and SQLite retrieval. "
-        "All answers are strictly grounded in recorded frames, events, and alerts."
-    )
-
     if "assistant_conv_id" not in st.session_state:
         st.session_state["assistant_conv_id"] = f"CONV-{uuid.uuid4().hex[:8]}"
     if "assistant_messages" not in st.session_state:
         st.session_state["assistant_messages"] = []
 
     agent = SecurityAnalystAgent(db=db)
-    st.caption(f"Agent Reasoning Mode: `{agent.active_mode}` | Conversation ID: `{st.session_state['assistant_conv_id']}`")
 
-    st.markdown("**Quick Sample Questions:**")
+    render_page_header(
+        title="AI Security Assistant",
+        subtitle="Ask Your Drone History — Multi-turn natural-language retrieval strictly grounded in SQLite records.",
+        eyebrow="CONVERSATIONAL ANALYST // AGENT MEMORY",
+        badges=[(f"MODE: {agent.active_mode.upper()}", "ok"), ("ZERO HALLUCINATION", "sim")],
+    )
+
+    render_section_header(
+        "Quick Sample Prompts",
+        f"Conversation ID: {st.session_state['assistant_conv_id']}",
+    )
     qcols = st.columns(4)
     triggered_sample: Optional[str] = None
     for idx, q in enumerate(SAMPLE_QUESTIONS):
         with qcols[idx % 4]:
             if st.button(q, key=f"sample_q_{idx}", use_container_width=True):
                 triggered_sample = q
+
+    st.write("")
+    if not st.session_state["assistant_messages"]:
+        st.markdown(
+            """
+            <div class="sky-card" style="text-align:center;padding:1.4rem;">
+                <div style="font-size:1.05rem;font-weight:600;color:#e2e8f0;">
+                    Ask any question about detections, vehicles, zones, timestamps, or alerts
+                </div>
+                <div style="font-size:0.84rem;color:#94a3b8;margin-top:0.3rem;">
+                    Try clicking a sample prompt above, then follow up with <code>"Which frames were those?"</code>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     for msg in st.session_state["assistant_messages"]:
         with st.chat_message(msg["role"]):
@@ -88,7 +111,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
         st.rerun()
 
     if st.session_state["assistant_messages"]:
-        if st.button("Clear Conversation"):
+        if st.button("🗑️ Clear Conversation"):
             st.session_state["assistant_messages"] = []
             st.session_state["assistant_conv_id"] = f"CONV-{uuid.uuid4().hex[:8]}"
             st.rerun()

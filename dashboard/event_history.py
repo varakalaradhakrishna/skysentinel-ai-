@@ -10,12 +10,21 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.ui_helpers import style_plotly_dark
+from dashboard.ui_helpers import (
+    render_page_header,
+    render_section_header,
+    style_plotly_dark,
+)
 from database.db_manager import DBManager
 
 
 def render(db: DBManager, session_id: Optional[str]) -> None:
-    st.title("Event History")
+    render_page_header(
+        title="Event History",
+        subtitle="Chronological object observations, telemetry-aligned zones, and repeated appearance tracking.",
+        eyebrow="EVENT INTELLIGENCE // TEMPORAL LOG",
+        badges=[("ATTRIBUTE MATCHING", "sim")],
+    )
 
     events = db.get_events(session_id=session_id)
     if not events:
@@ -43,7 +52,7 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
     if ev_type != "All":
         filtered = filtered[filtered["event_type"] == ev_type]
 
-    st.subheader("Event Timeline")
+    render_section_header("Event Timeline", f"{len(filtered)} matching observation(s)")
     if not filtered.empty:
         fig = px.scatter(
             filtered,
@@ -51,12 +60,15 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
             y="location",
             color="object_category",
             size="confidence",
+            color_discrete_sequence=["#22d3ee", "#f59e0b", "#ef4444", "#10b981", "#a78bfa"],
             hover_data=["event_id", "frame_id", "object_description", "event_type"],
             title="Chronological Property Observations by Zone",
         )
+        fig.update_xaxes(title="Timestamp")
+        fig.update_yaxes(title="Property Zone")
         st.plotly_chart(style_plotly_dark(fig, height=340), use_container_width=True)
 
-    st.subheader(f"Logged Events ({len(filtered)})")
+    render_section_header("Logged Event Records")
     cols = [
         "event_id",
         "timestamp",
@@ -70,11 +82,9 @@ def render(db: DBManager, session_id: Optional[str]) -> None:
     ]
     st.dataframe(filtered[cols], use_container_width=True, hide_index=True)
 
-    st.divider()
-    st.subheader("Repeated Appearance Observations")
-    st.caption(
-        "Counts reflect matching visual attributes across separate observations and timestamps. "
-        "SkySentinel AI does not claim physical identity without dedicated re-ID or license-plate tracking."
+    render_section_header(
+        "Repeated Appearance Observations",
+        "Matching visual attributes across timestamps (does not claim physical re-ID)",
     )
     repeated = db.get_repeated_appearances(min_count=2, session_id=session_id)
     if repeated:
